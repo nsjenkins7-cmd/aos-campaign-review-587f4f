@@ -1,0 +1,5 @@
+# Render previews and temp files produced by scripts/build_brevo_email.py
+brevo/*-preview.png
+brevo/*.harness.html
+brevo/_emoji.*
+__pycache__/
