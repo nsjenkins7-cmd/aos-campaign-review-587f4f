@@ -28,9 +28,13 @@ code back.
 
 2. **Read the summary it prints.** It reports the subject, preview text,
    output path (`brevo/day-NN-<audience>.html`), a render check at phone and
-   desktop widths, and any `WARNING` or `FAILED` lines. A `FAILED` line means
-   the email is not safe to send: look at `brevo/<slug>-preview.png`, fix the
-   cause in the script rather than patching the output by hand, and rebuild.
+   desktop widths, and any `WARNING` or `FAILED` lines. No `WARNING` or
+   `FAILED` line means it passed; the render line `375px (limit 375)` is the
+   normal pass reading, not an edge case. A `FAILED` line means the email is
+   not safe to send: look at `brevo/<slug>-preview.png`, fix the cause in the
+   script rather than patching the output by hand, and rebuild. If Chromium
+   is missing the render check is skipped and says so; the output is still
+   valid, you just lose the overflow proof.
 
 3. **Push new assets if it lists any.** Images are served from this repo's
    GitHub Pages site, which builds from `main`. If the output ends with
@@ -38,7 +42,10 @@ code back.
    authorised pushing image assets to `main` for exactly this purpose), then
    wait for the "pages build and deployment" workflow to succeed before telling
    the user the email is ready. Without that push the images 404 in Brevo.
-   Normally every image is already hosted and this step is a no-op.
+   Normally every image is already hosted and this step is a no-op. The
+   built `brevo/*.html` files are committed too, so a rebuild usually leaves
+   `git status` clean; if one changed (because the script changed), commit it
+   with the same push.
 
 4. **Deliver.** Send `brevo/<slug>.html` with `SendUserFile` and also paste the
    full code in the reply inside a single ```html block, because the user
